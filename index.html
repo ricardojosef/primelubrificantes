@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Lubrificantes — Óleo, Alinhamento e Mecânica em Gurupi-TO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0908;
+    --black-soft:#121110;
+    --panel:#18160f;
+    --panel-2:#1e1b13;
+    --border:rgba(201,162,74,.16);
+    --border-strong:rgba(201,162,74,.35);
+    --gold:#c9a24a;
+    --gold-light:#eccf8c;
+    --gold-dim:#8a6c2c;
+    --white:#f5f2e9;
+    --gray:#a9a496;
+    --gray-dim:#726c5c;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Barlow',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--white);}
+  .eyebrow{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:12.5px;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  section{position:relative;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 30px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:15px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    border:1px solid transparent;
+    position:relative;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dim));
+    color:#161208;
+  }
+  .btn-gold span{position:relative;z-index:2;}
+  .btn-gold::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:translateX(-120%);
+    transition:transform .6s ease;
+  }
+  .btn-gold:hover::after{transform:translateX(120%);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--white);
+    border:1px solid rgba(245,242,233,.28);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);}
+
+  /* ---------- Oil gauge (signature scroll indicator) ---------- */
+  .oil-gauge{
+    position:fixed;
+    left:28px;top:50%;
+    transform:translateY(-50%);
+    z-index:60;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .oil-gauge__track{
+    width:2px;height:180px;
+    background:rgba(245,242,233,.12);
+    position:relative;
+    border-radius:2px;
+  }
+  .oil-gauge__fill{
+    position:absolute;bottom:0;left:0;width:100%;
+    height:0%;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    border-radius:2px;
+    box-shadow:0 0 8px rgba(201,162,74,.6);
+  }
+  .oil-gauge__drop{
+    width:7px;height:7px;
+    border-radius:50% 50% 50% 0;
+    background:var(--gold-light);
+    transform:rotate(45deg);
+    box-shadow:0 0 6px rgba(236,207,140,.8);
+  }
+  @media (max-width:960px){ .oil-gauge{display:none;} }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:50;
+    padding:20px 0;
+    transition:background .4s ease, padding .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(10,9,8,.88);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{width:44px;height:44px;flex-shrink:0;object-fit:contain;border-radius:8px;}
+  .brand-mark--lg{width:108px;height:108px;border-radius:12px;}
+  .brand-text{font-family:'Oswald',sans-serif;line-height:1.05;}
+  .brand-text .t1{font-size:16px;font-weight:700;letter-spacing:.05em;color:var(--white);}
+  .brand-text .t2{font-size:9.5px;font-weight:500;letter-spacing:.32em;color:var(--gold);}
+  .nav-links{display:flex;align-items:center;gap:36px;}
+  .nav-links a{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:14.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;
+    color:var(--gray);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--gold);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover{color:var(--white);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:none;}
+  @media (min-width:900px){ .nav-cta{display:inline-flex;} }
+  .nav-links{display:none;}
+  @media (min-width:900px){ .nav-links{display:flex;} }
+  .burger{display:flex;width:26px;height:18px;flex-direction:column;justify-content:space-between;cursor:pointer;}
+  @media (min-width:900px){ .burger{display:none;} }
+  .burger span{height:2px;background:var(--gold);display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    padding:150px 0 80px;
+    background:
+      radial-gradient(ellipse 900px 600px at 85% 20%, rgba(201,162,74,.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 90%, rgba(201,162,74,.06), transparent 60%),
+      var(--black);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:960px){ .hero .wrap{grid-template-columns:1fr;} }
+  .hero-copy h1{
+    font-size:clamp(40px,5.6vw,68px);
+    font-weight:700;
+    line-height:1.03;
+    margin:22px 0 26px;
+  }
+  .hero-copy h1 .line{display:block;overflow:hidden;}
+  .hero-copy h1 .line span{display:block;transform:translateY(110%);}
+  .hero-copy h1 .line:nth-child(3) span{color:var(--gold);}
+  .hero-copy p.lead{
+    font-size:17.5px;
+    color:var(--gray);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:44px;}
+  .trust-row{display:flex;flex-wrap:wrap;gap:26px;}
+  .trust-item{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--gray);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;font-weight:600;}
+  .trust-item svg{width:16px;height:16px;stroke:var(--gold);flex-shrink:0;}
+
+  .hero-media{position:relative;}
+  .hero-media__frame{
+    position:relative;
+    border:1px solid var(--border-strong);
+    padding:14px;
+    border-radius:4px;
+  }
+  .hero-media__img-wrap{
+    position:relative;
+    overflow:hidden;
+    border-radius:2px;
+    aspect-ratio:4/5;
+  }
+  .hero-media__img-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(.15) contrast(1.08) brightness(.92);
+  }
+  .hero-media__img-wrap::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,9,8,0) 40%,rgba(10,9,8,.75) 100%);
+  }
+  .hero-badge{
+    position:absolute;
+    left:-18px;bottom:34px;
+    background:var(--panel);
+    border:1px solid var(--border-strong);
+    padding:16px 20px;
+    max-width:230px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    border-radius:2px;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+  }
+  .hero-badge .drop-ico{width:20px;height:20px;flex-shrink:0;margin-top:2px;}
+  .hero-badge p{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;color:var(--white);line-height:1.35;letter-spacing:.01em;}
+  @media (max-width:600px){ .hero-badge{left:0;bottom:-24px;} }
+
+  /* ---------- Section heads ---------- */
+  .sec-head{max-width:640px;margin-bottom:56px;}
+  .sec-head h2{
+    font-size:clamp(28px,3.6vw,42px);
+    font-weight:600;
+    line-height:1.12;
+    margin-top:16px;
+  }
+  .sec-head h2 em{font-style:normal;color:var(--gold);}
+
+  /* ---------- Benefícios ---------- */
+  .beneficios{padding:120px 0;background:var(--black-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);}
+  @media (max-width:960px){ .cards-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .cards-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--black-soft);
+    padding:38px 30px;
+    transition:background .35s ease, transform .35s ease;
+  }
+  .card:hover{background:var(--panel);transform:translateY(-4px);}
+  .card .ico{
+    width:44px;height:44px;
+    border:1px solid var(--border-strong);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .card:hover .ico{box-shadow:0 0 0 4px rgba(201,162,74,.08);border-color:var(--gold);}
+  .card .ico svg{width:20px;height:20px;stroke:var(--gold);}
+  .card h3{font-size:18px;font-weight:600;text-transform:none;letter-spacing:0;margin-bottom:12px;}
+  .card p{font-size:14.5px;color:var(--gray);}
+
+  /* ---------- Serviços ---------- */
+  .servicos{padding:130px 0;}
+  .service-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+    margin-bottom:110px;
+  }
+  .service-row:last-child{margin-bottom:0;}
+  .service-row.reverse .s-media{order:2;}
+  .service-row.reverse .s-copy{order:1;}
+  @media (max-width:860px){
+    .service-row, .service-row.reverse{grid-template-columns:1fr;gap:34px;}
+    .service-row.reverse .s-media, .service-row.reverse .s-copy{order:initial;}
+  }
+  .s-media{position:relative;}
+  .s-media__frame{
+    position:relative;overflow:hidden;border-radius:2px;
+    aspect-ratio:5/4;
+    border:1px solid var(--border);
+  }
+  .s-media__frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05) brightness(.85);transition:transform .8s ease, filter .5s ease;}
+  .s-media:hover .s-media__frame img{transform:scale(1.06);filter:grayscale(0) contrast(1.05) brightness(.92);}
+  .s-index{
+    position:absolute;top:-14px;left:-14px;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;
+    color:#0a0908;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    letter-spacing:.02em;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+  }
+  .s-copy h3{font-size:clamp(22px,2.6vw,30px);font-weight:600;margin:14px 0 16px;line-height:1.15;}
+  .s-copy > p{color:var(--gray);font-size:15.5px;margin-bottom:22px;max-width:460px;}
+  .s-list{display:flex;flex-direction:column;gap:12px;}
+  .s-list li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;color:var(--white);}
+  .s-list li svg{width:16px;height:16px;stroke:var(--gold);flex-shrink:0;margin-top:3px;}
+
+  /* ---------- Depoimentos ---------- */
+  .depoimentos{padding:120px 0;background:var(--black-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi{
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:34px 30px;
+    border-radius:2px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .testi:hover{border-color:var(--border-strong);transform:translateY(-4px);}
+  .testi .quote-mark{font-family:'Oswald',sans-serif;font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px;}
+  .testi p{font-size:15px;color:var(--white);margin-bottom:22px;}
+  .testi .who{display:flex;align-items:center;gap:12px;}
+  .testi .who .avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold-dim));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;color:#161208;
+  }
+  .testi .who .name{font-size:13.5px;font-weight:600;color:var(--white);}
+  .testi .who .loc{font-size:12px;color:var(--gray-dim);}
+
+  /* ---------- CTA final ---------- */
+  .cta-final{
+    position:relative;
+    padding:150px 0;
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-final__bg{
+    position:absolute;inset:0;
+    background-size:cover;background-position:center;
+    filter:grayscale(.3) brightness(.5);
+    transform:scale(1.1);
+  }
+  .cta-final__overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,9,8,.92),rgba(10,9,8,.75) 40%,rgba(10,9,8,.95));
+  }
+  .cta-final .wrap{position:relative;z-index:2;}
+  .cta-final .eyebrow{justify-content:center;}
+  .cta-final .eyebrow::before{display:none;}
+  .cta-final h2{
+    font-size:clamp(30px,5vw,54px);
+    font-weight:600;
+    margin:18px auto 20px;
+    max-width:720px;
+    line-height:1.1;
+  }
+  .cta-final p{color:var(--gray);max-width:480px;margin:0 auto 38px;font-size:16px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--black-soft);
+    padding:80px 0 0;
+    border-top:1px solid var(--border);
+  }
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr 1fr;
+    gap:50px;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--border);
+  }
+  @media (max-width:860px){ .footer-top{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .footer-top{grid-template-columns:1fr;} }
+  .footer-brand .brand{margin-bottom:16px;}
+  .footer-brand p{color:var(--gray);font-size:14px;max-width:280px;margin-bottom:22px;}
+  .foot-col h4{
+    font-family:'Barlow Condensed',sans-serif;
+    text-transform:uppercase;letter-spacing:.14em;
+    font-size:13px;color:var(--gold);margin-bottom:20px;font-weight:600;
+  }
+  .foot-col ul{display:flex;flex-direction:column;gap:12px;}
+  .foot-col a{color:var(--gray);font-size:14.5px;}
+  .foot-col a:hover{color:var(--gold-light);}
+  .foot-col .addr{color:var(--gray);font-size:14.5px;line-height:1.6;}
+  .social{display:flex;gap:12px;margin-top:8px;}
+  .social a{
+    width:36px;height:36px;border:1px solid var(--border-strong);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .social a:hover{border-color:var(--gold);background:rgba(201,162,74,.08);}
+  .social a svg{width:16px;height:16px;stroke:var(--gold);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 0;flex-wrap:wrap;gap:12px;
+  }
+  .footer-bottom p{font-size:12.5px;color:var(--gray-dim);}
+
+  /* ---------- reveal utility ---------- */
+  .reveal{opacity:0;transform:translateY(28px);}
+
+  /* ---------- Mobile nav drawer ---------- */
+  .mobile-drawer{
+    position:fixed;inset:0;
+    background:rgba(10,9,8,.98);
+    z-index:80;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:30px;
+    transform:translateX(100%);
+    transition:transform .4s ease;
+  }
+  .mobile-drawer.open{transform:translateX(0);}
+  .mobile-drawer a{
+    font-family:'Oswald',sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.04em;color:var(--white);
+  }
+  .mobile-drawer .close-x{position:absolute;top:26px;right:28px;font-size:28px;color:var(--gold);cursor:pointer;}
+</style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#eccf8c"/>
+        <stop offset="0.55" stop-color="#c9a24a"/>
+        <stop offset="1" stop-color="#8a6c2c"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Oil gauge signature element -->
+  <div class="oil-gauge" aria-hidden="true">
+    <div class="oil-gauge__drop" id="gaugeDrop"></div>
+    <div class="oil-gauge__track"><div class="oil-gauge__fill" id="gaugeFill"></div></div>
+  </div>
+
+  <!-- Header -->
+  <header id="siteHeader">
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <img class="brand-mark" src="data:image/jpeg;base64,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" alt="Prime Lubrificantes">
+        </div>
+        <div class="nav-links">
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <a href="#contato" class="btn btn-gold nav-cta"><span>Cuidar do meu veículo</span></a>
+        <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="close-x" id="closeDrawer">&times;</div>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#contato" class="btn btn-gold" style="margin-top:10px;"><span>Cuidar do meu veículo</span></a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow reveal" id="heroEyebrow">Oficina especializada · Gurupi &ndash; TO</div>
+        <h1>
+          <span class="line"><span>Óleo trocado.</span></span>
+          <span class="line"><span>Câmbio cuidado.</span></span>
+          <span class="line"><span>Carro andando liso.</span></span>
+        </h1>
+        <p class="lead reveal" id="heroLead">Na Prime Lubrificantes seu carro passa por troca de óleo de motor e câmbio automático, alinhamento e balanceamento de precisão e mecânica geral — com produtos de alta qualidade e a linha de aditivos Bardahl.</p>
+        <div class="hero-cta reveal" id="heroCta">
+          <a href="#contato" class="btn btn-gold"><span>Cuidar do meu veículo</span></a>
+          <a href="#servicos" class="btn btn-ghost"><span>Ver serviços</span></a>
+        </div>
+        <div class="trust-row reveal" id="heroTrust">
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.6H21l-5.4 4 2 6.6L12 15.6 6.4 19.2l2-6.6L3 8.6h6.8z"/></svg>Linha Bardahl</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Equipamento especializado</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Atende em Gurupi-TO</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-media__frame reveal" id="heroImg">
+          <div class="hero-media__img-wrap">
+            <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=80" alt="Mecânico realizando troca de óleo profissional">
+          </div>
+          <div class="hero-badge">
+            <svg class="drop-ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3s7 8 7 13a7 7 0 11-14 0c0-5 7-13 7-13z" fill="url(#gGrad)"/></svg>
+            <p>Troca de óleo com equipamento especializado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios -->
+  <section class="beneficios" id="diferenciais">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Por que a Prime</div>
+        <h2>Cuidado de oficina, do jeito que <em>o seu carro merece</em></h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5V7.5L12 3 3 7.5v9L12 21z"/><path d="M3.3 7.5L12 12l8.7-4.5"/><path d="M12 12v9"/></svg></div>
+        <h3>Atendimento especializado</h3>
+        <p>Cada carro recebe diagnóstico atento e explicação sem enrolação — você entende o que está sendo feito e por quê.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 8 7 13a7 7 0 11-14 0c0-5 7-13 7-13z"/></svg></div>
+        <h3>Produtos das melhores marcas</h3>
+        <p>Trabalhamos com a linha de aditivos Bardahl, referência em proteção, limpeza e desempenho para o seu motor.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Equipamento adequado para cada serviço</h3>
+        <p>Câmbio automático, alinhamento e balanceamento feitos com equipamento próprio — precisão que se sente na estrada.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.5l2 2 4-4.5"/><path d="M12 3l7 3v5.5c0 5-3 8.5-7 9.5-4-1-7-4.5-7-9.5V6z"/></svg></div>
+        <h3>Serviço com qualidade e confiança</h3>
+        <p>Do orçamento à entrega, transparência em cada etapa. É assim que se constrói confiança em Gurupi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Nossos serviços</div>
+        <h2>Tudo que seu veículo precisa, <em>num só lugar</em></h2>
+      </div>
+
+      <div class="service-row">
+        <div class="s-media reveal">
+          <div class="s-media__frame">
+            <span class="s-index">01</span>
+            <img src="https://images.unsplash.com/photo-1590227763209-821c686b932f?auto=format&fit=crop&w=900&q=80" alt="Prateleira de óleos e lubrificantes automotivos">
+          </div>
+        </div>
+        <div class="s-copy reveal">
+          <div class="eyebrow">Troca de óleo</div>
+          <h3>Óleo de motor e câmbio automático</h3>
+          <p>Realizamos a troca do óleo de motor e do câmbio automático com equipamento adequado e produtos de alta qualidade — proteção que começa por dentro.</p>
+          <ul class="s-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Óleo de motor de alta qualidade</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Câmbio automático com equipamento especializado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Filtros e linha de aditivos Bardahl</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-row reverse">
+        <div class="s-media reveal">
+          <div class="s-media__frame">
+            <span class="s-index">02</span>
+            <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=80" alt="Mecânico trabalhando na mecânica geral do veículo">
+          </div>
+        </div>
+        <div class="s-copy reveal">
+          <div class="eyebrow">Mecânica &amp; suspensão</div>
+          <h3>Mecânica em geral e suspensão</h3>
+          <p>Da revisão à suspensão, cuidamos da mecânica do seu carro com atenção a cada detalhe — conforto e segurança em primeiro lugar.</p>
+          <ul class="s-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Diagnóstico e reparo de mecânica geral</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Suspensão revisada com atenção a conforto e segurança</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Peças de qualidade e mão de obra especializada</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="s-media reveal">
+          <div class="s-media__frame">
+            <span class="s-index">03</span>
+            <img src="https://images.unsplash.com/photo-1719929834061-f2b2ee6ffe76?auto=format&fit=crop&w=900&q=80" alt="Roda e pneu de veículo em close-up">
+          </div>
+        </div>
+        <div class="s-copy reveal">
+          <div class="eyebrow">Alinhamento &amp; balanceamento</div>
+          <h3>Alinhamento e balanceamento de alta precisão</h3>
+          <p>Alinhamento e balanceamento feitos com equipamento de alta precisão, para um carro que anda reto, sem puxar e sem vibrar.</p>
+          <ul class="s-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Alinhamento de direção de precisão</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Balanceamento de rodas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Mais durabilidade para os pneus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Quem já passou por aqui</div>
+        <h2>Confiança que se sente <em>no volante</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi reveal">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Troquei o óleo do motor e do câmbio no mesmo dia, com equipamento certo pra cada um. Saí sabendo exatamente o que tinha sido feito no meu carro.</p>
+          <div class="who"><div class="avatar">CM</div><div><div class="name">Carlos M.</div><div class="loc">Gurupi-TO</div></div></div>
+        </div>
+        <div class="testi reveal">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Alinhamento e balanceamento perfeitos. O carro não puxa mais pra nenhum lado e ficou muito mais estável na estrada.</p>
+          <div class="who"><div class="avatar">FR</div><div><div class="name">Fernanda R.</div><div class="loc">Gurupi-TO</div></div></div>
+        </div>
+        <div class="testi reveal">
+          <span class="quote-mark">&ldquo;</span>
+          <p>Atendimento especializado de verdade — explicaram tudo antes de mexer no carro. Virei cliente fixo da Prime.</p>
+          <div class="who"><div class="avatar">RA</div><div><div class="name">Ricardo A.</div><div class="loc">Gurupi-TO</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="cta-final" id="ctaFinal">
+    <div class="cta-final__bg" style="background-image:url('https://images.unsplash.com/photo-1673153072106-ece27b5a082e?auto=format&fit=crop&w=1600&q=70');"></div>
+    <div class="cta-final__overlay"></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Prime Lubrificantes</div>
+      <h2 class="reveal">Seu carro pede cuidado.<br>A Prime entrega.</h2>
+      <p class="reveal">Troca de óleo, câmbio automático, alinhamento, balanceamento e mecânica geral — tudo num só endereço em Gurupi-TO.</p>
+      <a href="#contato" class="btn btn-gold reveal"><span>Cuidar do meu veículo</span></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contato">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <img class="brand-mark brand-mark--lg" src="data:image/jpeg;base64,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" alt="Prime Lubrificantes">
+          </div>
+          <p>Óleos · Alinhamento · Mecânica. Atendimento especializado e produtos das melhores marcas em Gurupi-TO.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1121 11.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Troca de óleo</a></li>
+            <li><a href="#servicos">Câmbio automático</a></li>
+            <li><a href="#servicos">Mecânica e suspensão</a></li>
+            <li><a href="#servicos">Alinhamento e balanceamento</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Contato</h4>
+          <p class="addr">Rua 10, entre Piauí e Pernambuco<br>Gurupi &ndash; TO</p>
+          <a href="#contato" class="btn btn-gold" style="margin-top:20px;"><span>Faça seu orçamento</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Prime Lubrificantes. Todos os direitos reservados.</p>
+        <p>Óleos · Alinhamento · Mecânica</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile drawer
+  const burger = document.getElementById('burgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  const closeDrawer = document.getElementById('closeDrawer');
+  burger.addEventListener('click', () => drawer.classList.add('open'));
+  closeDrawer.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Oil gauge fill (scroll progress)
+  const gaugeFill = document.getElementById('gaugeFill');
+  const gaugeDrop = document.getElementById('gaugeDrop');
+  function updateGauge(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+    const pct = Math.min(Math.max(scrolled,0),1) * 100;
+    gaugeFill.style.height = pct + '%';
+    gaugeDrop.style.opacity = pct > 2 ? 1 : .35;
+  }
+  window.addEventListener('scroll', updateGauge);
+  updateGauge();
+
+  // GSAP animations
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero entrance timeline
+  const heroTl = gsap.timeline({ defaults:{ease:'power3.out'} });
+  heroTl
+    .to('#heroEyebrow', {opacity:1, y:0, duration:.6}, 0.1)
+    .to('.hero-copy h1 .line span', {y:'0%', duration:.9, stagger:.12}, 0.25)
+    .to('#heroLead', {opacity:1, y:0, duration:.7}, 0.65)
+    .to('#heroCta', {opacity:1, y:0, duration:.7}, 0.8)
+    .to('#heroTrust', {opacity:1, y:0, duration:.7}, 0.95)
+    .to('#heroImg', {opacity:1, x:0, duration:1, ease:'power4.out'}, 0.35);
+
+  gsap.set('#heroImg', {x:40});
+
+  // Generic scroll reveals
+  gsap.utils.toArray('.card, .testi, .s-media, .s-copy').forEach((el) => {
+    gsap.fromTo(el, {opacity:0, y:30}, {
+      opacity:1, y:0, duration:.8, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 88%' }
+    });
+  });
+
+  gsap.utils.toArray('.sec-head').forEach((el) => {
+    gsap.fromTo(el, {opacity:0, y:24}, {
+      opacity:1, y:0, duration:.8, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 90%' }
+    });
+  });
+
+  gsap.utils.toArray('#ctaFinal .reveal').forEach((el, i) => {
+    gsap.fromTo(el, {opacity:0, y:24}, {
+      opacity:1, y:0, duration:.8, ease:'power3.out', delay:i*.08,
+      scrollTrigger:{ trigger:'#ctaFinal', start:'top 75%' }
+    });
+  });
+
+  // CTA background subtle parallax
+  gsap.to('.cta-final__bg', {
+    scale:1, ease:'none',
+    scrollTrigger:{ trigger:'.cta-final', start:'top bottom', end:'bottom top', scrub:true }
+  });
+
+  // stagger cards grid nicely
+  gsap.utils.toArray('.cards-grid .card').forEach((el,i)=>{
+    gsap.fromTo(el, {opacity:0,y:26}, {
+      opacity:1,y:0,duration:.7,delay:(i%4)*.08,ease:'power3.out',
+      scrollTrigger:{trigger:'.cards-grid', start:'top 85%'}
+    });
+  });
+</script>
+</body>
+</html>
